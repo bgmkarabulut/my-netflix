@@ -1,0 +1,14 @@
+import { create } from "zustand";
+//zustand ile mobil menü kontrolü
+interface MobileMenuState {
+  isOpen: boolean;
+  toggle: () => void;
+  open: () => void;
+  close: () => void;
+}
+export const useMobileMenu = create<MobileMenuState>((set) => ({
+  isOpen: false,
+  toggle: () => set((state) => ({ isOpen: !state.isOpen })),
+  open: () => set({ isOpen: true }),
+  close: () => set({ isOpen: false }),
+}));
